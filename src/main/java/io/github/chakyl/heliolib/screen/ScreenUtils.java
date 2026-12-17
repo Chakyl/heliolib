@@ -1,0 +1,35 @@
+package io.github.chakyl.heliolib.screen;
+
+
+import net.minecraft.client.gui.Font;
+import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.network.chat.FormattedText;
+import net.minecraft.util.FormattedCharSequence;
+import net.minecraft.world.level.Level;
+
+public class ScreenUtils {
+    public static void drawWordWrapShadow(GuiGraphics pGuiGraphics, Font pFont, FormattedText pText, int pX, int pY, int pLineWidth, int pColor) {
+        for (FormattedCharSequence formattedcharsequence : pFont.split(pText, pLineWidth)) {
+            pGuiGraphics.drawString(pFont, formattedcharsequence, pX, pY, pColor, true);
+            pY += 9;
+        }
+    }
+
+    public static int getSeasonOrder(String string) {
+        switch (string) {
+            case "spring", "early_spring", "mid_spring", "late_spring" -> {
+                return 0;
+            }
+            case "summer", "early_summer", "mid_summer", "late_summer" -> {
+                return 1;
+            }
+            case "autumn", "early_autumn", "mid_autumn", "late_autumn" -> {
+                return 2;
+            }
+            case "winter", "early_winter", "mid_winter", "late_winter" -> {
+                return 3;
+            }
+        }
+        return 1;
+    }
+}

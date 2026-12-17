@@ -1,0 +1,14 @@
+{
+  "required": true,
+  "package": "io.github.chakyl.heliolib.mixin",
+  "refmap": "mixins.heliolib.refmap.json",
+  "compatibilityLevel": "JAVA_21",
+  "priority": 1001,
+  "client": [
+  ],
+  "mixins": [
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
